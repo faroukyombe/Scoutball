@@ -1,0 +1,21 @@
+<h2>Scout Feed</h2>
+
+{% if players and players|length > 0 %}
+  {% for p in players %}
+    <div style="margin-bottom:20px;">
+      <p><strong>Player:</strong> {{ p.name }}</p>
+
+      <video width="320" controls>
+        <source src="{{ url_for('static', filename='videos/' + p.video) }}">
+        Your browser does not support video.
+      </video>
+
+      <p><strong>Email:</strong> {{ p.email }}</p>
+      <p><strong>Phone:</strong> {{ p.phone }}</p>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No player videos uploaded yet.</p>
+{% endif %}
+
+<a href="/logout">Logout</a>

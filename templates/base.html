@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Pro Scout{% endblock %}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+    body {
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    body.light {
+      background: #f4f6f8;
+      color: #1a1a1a;
+    }
+
+    body.dark .card,
+    body.dark .auth-box,
+    body.dark .profile-wrapper,
+    body.dark .container {
+      background: #020617;
+      color: #e5e7eb;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+    }
+
+    body.dark input,
+    body.dark select {
+      background: #020617;
+      color: #e5e7eb;
+      border: 1px solid #334155;
+    }
+
+    body.dark a {
+      color: #60a5fa;
+    }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 9999;
+      user-select: none;
+      background: rgba(0,0,0,0.2);
+      padding: 8px 10px;
+      border-radius: 50%;
+    }
+
+    body.light .theme-toggle {
+      background: rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+
+<body class="dark">
+
+<!-- Theme Toggle -->
+<div class="theme-toggle" onclick="toggleTheme()" id="themeIcon">☀️</div>
+
+{% block content %}{% endblock %}
+
+<script>
+  const body = document.body;
+  const icon = document.getElementById("themeIcon");
+
+  function applyTheme(theme) {
+    body.className = theme;
+    icon.textContent = theme === "dark" ? "☀️" : "🌙";
+    localStorage.setItem("theme", theme);
+  }
+
+  function toggleTheme() {
+    const newTheme = body.classList.contains("dark") ? "light" : "dark";
+    applyTheme(newTheme);
+  }
+
+  // Load saved theme on every page
+  const savedTheme = localStorage.getItem("theme") || "dark";
+  applyTheme(savedTheme);
+</script>
+
+</body>
+</html>

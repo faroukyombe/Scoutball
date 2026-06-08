@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Login | ScoutBall{% endblock %}
+
+{% block content %}
+<div class="auth-box">
+  <h2>🔐 Login</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for message in messages %}
+          <p class="flash">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+
+    <div class="password-wrapper">
+      <input type="password" id="login-password" name="password" placeholder="Password" required>
+      <span class="password-toggle">👁</span>
+    </div>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p class="auth-note">
+    Don’t have an account?<br>
+    <a href="/register/player">Register as Player</a> ·
+    <a href="/register/scout">Register as Scout</a>
+  </p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const toggle = document.querySelector(".password-toggle");
+  const passwordInput = document.getElementById("login-password");
+
+  toggle.addEventListener("click", function() {
+    if (passwordInput.type === "password") {
+      passwordInput.type = "text";
+      toggle.textContent = "🙈"; // changes icon when visible
+    } else {
+      passwordInput.type = "password";
+      toggle.textContent = "👁"; // original icon
+    }
+  });
+});
+</script>
+{% endblock %}

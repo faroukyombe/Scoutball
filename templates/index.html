@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pro Scout | Football Scouting</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    body.light {
+      background: #f4f6f8;
+      color: #1a1a1a;
+    }
+
+    .landing-box {
+      background: var(--card-bg);
+      padding: 38px 34px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      position: relative;
+    }
+
+    body.dark .landing-box {
+      --card-bg: #020617;
+    }
+
+    body.light .landing-box {
+      --card-bg: #ffffff;
+    }
+
+    .landing-box h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .landing-box p {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 28px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action-buttons a {
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .login-btn {
+      background: #141b2b;
+    }
+
+    .register-player {
+      background: #16a34a;
+    }
+
+    .register-scout {
+      background: #16a34a;
+    }
+
+    .action-buttons a:hover {
+      opacity: 0.9;
+    }
+
+    .footer-text {
+      margin-top: 22px;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+
+    /* Dark mode toggle */
+    .theme-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      cursor: pointer;
+      font-size: 18px;
+      user-select: none;
+    }
+  </style>
+</head>
+
+<body class="dark">
+
+<div class="landing-box">
+
+  <div class="theme-toggle" onclick="toggleTheme()" id="themeIcon">☀️</div>
+
+  <h1>⚽ Pro Scout</h1>
+  <p>
+    A football scouting platform where<br>
+    talent meets opportunity.
+  </p>
+
+  <div class="action-buttons">
+    <a href="/login" class="login-btn">🔐 Login</a>
+    <a href="/register/player" class="register-player">Register as Player</a>
+    <a href="/register/scout" class="register-scout"> Register as Scout</a>
+  </div>
+
+  <div class="footer-text">
+    Graduation Project · Prototype
+  </div>
+
+</div>
+
+<script>
+  const body = document.body;
+  const icon = document.getElementById("themeIcon");
+
+  function applyTheme(theme) {
+    body.className = theme;
+    icon.textContent = theme === "dark" ? "☀️" : "🌙";
+    localStorage.setItem("theme", theme);
+  }
+
+  function toggleTheme() {
+    const newTheme = body.classList.contains("dark") ? "light" : "dark";
+    applyTheme(newTheme);
+  }
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem("theme") || "dark";
+  applyTheme(savedTheme);
+</script>
+
+</body>
+</html>

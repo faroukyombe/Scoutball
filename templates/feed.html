@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Players Feed | Pro Scout</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    /* Floating buttons */
+    .floating-buttons {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    .floating-buttons .floating-btn {
+      background-color: #4580ba;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background 0.2s;
+      font-size: 14px;
+    }
+
+    .floating-buttons .floating-btn:hover {
+      background-color: #7b9fc5;
+    }
+
+    /* Logout button highlight */
+    .floating-buttons .floating-btn.logout {
+      background-color: #cc0000;
+    }
+    .floating-buttons .floating-btn.logout:hover {
+      background-color: #990000;
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      background: #f5f5f5;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .filter-bar input,
+    .filter-bar select,
+    .filter-bar button {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .filter-bar button {
+      background-color: #0066cc;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .filter-bar button:hover {
+      background-color: #758fab;
+    }
+
+    /* Cards smaller and compact */
+    .card {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      margin-bottom: 6px;
+      font-size: 16px;
+      color: #0066cc;
+    }
+
+    .card p {
+      color: #f4f3f3;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .card video {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #003d79;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+
+    /* Empty text */
+    .empty-text {
+      font-size: 14px;
+      color: #dedbdb;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- DARK MODE TOGGLE -->
+<button
+  id="themeToggle"
+  onclick="toggleTheme()"
+  style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+  "
+>
+  🌙
+</button>
+
+<div class="container">
+
+  <div class="nav" style="margin-bottom: 15px;">
+    <h2 style="font-size: 20px;">⚽ Players Feed</h2>
+    <span class="badge">{{ role|capitalize }}</span>
+  </div>
+
+  <!-- FILTER BAR -->
+  {% if role == 'scout' %}
+  <form method="GET" class="filter-bar" id="filterBar">
+    <select name="position">
+      <option value="">All Positions</option>
+      <option value="Goalkeeper">Goalkeeper</option>
+      <option value="Defender">Defender</option>
+      <option value="Midfielder">Midfielder</option>
+      <option value="Forward">Forward</option>
+    </select>
+
+    <input type="number" name="min_age" placeholder="Min Age">
+    <input type="number" name="max_age" placeholder="Max Age">
+
+    <button type="submit">Apply Filters</button>
+  </form>
+  {% endif %}
+
+  {% if players %}
+    {% for p in players %}
+      <div class="card">
+        <h3>
+          {{ p.username }}
+          <span class="badge">{{ p.position or 'Player' }}</span>
+        </h3>
+
+        <video controls>
+          <source src="{{ url_for('static', filename='videos/' + p.filename) }}">
+        </video>
+
+        <p><strong>Age:</strong> {{ p.age or 'N/A' }}</p>
+        <p><strong>Height:</strong> {{ p.height or 'N/A' }} cm</p>
+        <p><strong>Weight:</strong> {{ p.weight or 'N/A' }} kg</p>
+        <p><strong>Preferred Leg:</strong> {{ p.preferred_leg or 'N/A' }}</p>
+        <p><strong>Country:</strong> {{ p.country or 'N/A' }}</p>
+        <p><strong>Gender:</strong> {{ p.gender or 'N/A' }}</p>
+
+        {% if role == 'scout' %}
+          <hr>
+          <a href="mailto:{{ p.email }}">📧 Contact Player</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-text">No player videos available.</p>
+  {% endif %}
+
+</div>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-buttons">
+  {% if role == 'scout' %}
+    <a href="#" onclick="toggleFilter()" class="floating-btn">🔍 Filters</a>
+  {% endif %}
+  {% if role == 'player' %}
+    <a href="/player" class="floating-btn">⬅ Dashboard</a>
+  {% endif %}
+  <a href="/logout" class="floating-btn logout">🚪 Logout</a>
+</div>
+
+<!-- FILTER TOGGLE SCRIPT -->
+<script>
+  function toggleFilter() {
+    const filter = document.getElementById('filterBar');
+    filter.style.display = (filter.style.display === 'flex') ? 'none' : 'flex';
+  }
+</script>
+
+<!-- DARK MODE SCRIPT -->
+<script>
+  const toggleBtn = document.getElementById("themeToggle");
+
+  function updateIcon() {
+    toggleBtn.textContent = document.body.classList.contains("dark")
+      ? "☀️"
+      : "🌙";
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+      "theme",
+      document.body.classList.contains("dark") ? "dark" : "light"
+    );
+    updateIcon();
+  }
+
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+
+  updateIcon();
+</script>
+
+</body>
+</html>
+

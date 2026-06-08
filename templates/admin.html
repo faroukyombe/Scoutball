@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Pro Scout{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <h2 style="margin-bottom: 20px;">🛠 Admin Dashboard</h2>
+
+  <!-- STATS -->
+  <div class="card" style="margin-bottom: 20px; display: flex; gap: 20px; flex-wrap: wrap;">
+    <div><strong>Total Players:</strong> {{ total_players }}</div>
+    <div><strong>Total Scouts:</strong> {{ total_scouts }}</div>
+    <div><strong>Total Admins:</strong> {{ total_admins }}</div>
+    <div><strong>Total Videos:</strong> {{ total_videos }}</div>
+  </div>
+
+  <!-- RECENT USERS -->
+  <h3>Recent Users</h3>
+  {% if recent_users %}
+  <div class="card">
+    <table style="width:100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in recent_users %}
+        <tr>
+          <td>{{ u.username }}</td>
+          <td>{{ u.role|capitalize }}</td>
+          <td>
+            {% if u.role != 'admin' %}
+            <form method="POST" action="/admin/delete-user/{{ u.id }}" onsubmit="return confirm('Delete user {{ u.username }}?');">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+            {% else %}
+              <span style="color: #888; font-size: 12px;">Protected</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="empty-text">No recent users.</p>
+  {% endif %}
+
+  <!-- RECENT VIDEOS -->
+  <h3>Recent Videos</h3>
+  {% if recent_videos %}
+  <div class="card">
+    <table style="width:100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Video</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in recent_videos %}
+        <tr>
+          <td>{{ v.username }}</td>
+          <td>
+            <video width="200" controls>
+              <source src="{{ url_for('static', filename='videos/' + v.filename) }}">
+            </video>
+          </td>
+          <td>
+            <form method="POST" action="/admin/delete-video/{{ v.id }}" onsubmit="return confirm('Delete this video?');">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="empty-text">No recent videos.</p>
+  {% endif %}
+
+</div>
+
+<!-- FLOATING LOGOUT BUTTON -->
+<div class="floating-buttons">
+  <a href="/logout" class="floating-btn logout">🚪 Logout</a>
+</div>
+{% endblock %}

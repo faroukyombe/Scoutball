@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Player Dashboard | Pro Scout{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>⚽ Player Dashboard</h2>
+    <a class="logout-btn" href="/logout">Logout</a>
+  </div>
+
+  <!-- TOP CARDS -->
+  <div class="card-grid">
+
+    <!-- Upload -->
+    <div class="card">
+      <h3>📤 Upload Highlight</h3>
+      <p>Upload your football highlight video.</p>
+
+      <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="video" accept="video/*" required>
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+
+    <!-- Profile -->
+    <div class="card">
+      <h3>👤 My Profile</h3>
+      <p>Edit your football information.</p>
+      <a class="card-link" href="/profile">Edit Profile</a>
+    </div>
+
+    <!-- Feed -->
+    <div class="card">
+      <h3>Player Feed</h3>
+      <p>View players & scout visibility.</p>
+      <a class="card-link" href="/feed">View Feed</a>
+    </div>
+
+  </div>
+
+  <!-- UPLOADED VIDEOS -->
+  <div class="card uploads">
+    <h3>🎬 My Uploaded Videos</h3>
+
+    {% if videos %}
+      <div class="videos">
+        {% for v in videos %}
+          <video controls>
+            <source src="{{ url_for('static', filename='videos/' + v.filename) }}">
+          </video>
+
+          <form
+            method="POST"
+            action="/delete-video/{{ v.id }}"
+            onsubmit="return confirm('Delete this video?');"
+          >
+            <button class="delete-btn">Delete</button>
+          </form>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-text">No videos uploaded yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

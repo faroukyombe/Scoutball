@@ -1,0 +1,431 @@
+/* ================================
+   BASE STYLES
+================================ */
+body {
+  font-family: 'Arial', Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f6f8;
+  color: #1a1a1a;
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  text-decoration: none;
+  color: #49a4ff;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 8px 0;
+  font-weight: bold;
+  color: #821501;
+}
+
+/* ================================
+   DARK MODE
+================================ */
+body.dark {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+body.dark a {
+  color: #003e7b;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background-color: #1e1e1e;
+  border: 1px solid #555;
+  color: #e0e0e0;
+}
+
+body.dark .card {
+  background-color: #1c1c1c;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+body.dark .floating-btn {
+  background-color: #3399ff;
+  color: #fff;
+}
+
+body.dark .floating-btn.logout {
+  background-color: #cc4444;
+}
+
+/* ================================
+   CONTAINERS
+================================ */
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+/* ================================
+   NAV & BADGE
+================================ */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.badge {
+  display: inline-block;
+  background: #0066cc;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+button, .card-link, .logout-btn {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  transition: background 0.2s;
+}
+
+button:hover, .card-link:hover, .logout-btn:hover {
+  opacity: 0.85;
+}
+
+button {
+  background-color: #0066cc;
+  color: white;
+}
+
+button.delete-btn {
+  background-color: #dc3545;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+button.delete-btn:hover {
+  background-color: #b52a37;
+}
+
+.card-link {
+  display: inline-block;
+  text-align: center;
+  background: #28a745;
+  color: white;
+  padding: 8px 12px;
+}
+
+.card-link:hover {
+  background: #1e7e34;
+}
+
+/* ================================
+   INPUTS & SELECTS
+================================ */
+input, select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 6px rgba(0,102,204,0.3);
+}
+
+/* ================================
+   CARDS
+================================ */
+.card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: box-shadow 0.2s;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #0066cc;
+}
+
+.card p {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.card video {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+/* ================================
+   DASHBOARD GRID
+================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+
+/* ================================
+   PLAYER DASHBOARD (COMPACT)
+================================ */
+.dashboard {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.header h2 {
+  font-size: 20px;
+  color: #203a43;
+  margin: 0;
+}
+
+.header a {
+  background: #cc0000;
+  color: white;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.header a:hover {
+  background: #990000;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.card p {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.card a, .card button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+
+/* ================================
+   TABLES
+================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th, table td {
+  border: 1px solid #ccc;
+  padding: 8px 10px;
+  font-size: 13px;
+  text-align: left;
+}
+
+table th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+body.dark table th {
+  background-color: #1e1e1e;
+}
+
+body.dark table td {
+  border-color: #444;
+}
+
+/* ================================
+   FLOATING BUTTONS
+================================ */
+.floating-buttons {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.floating-btn {
+  background-color: #0066cc;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.floating-btn:hover {
+  background-color: #004999;
+}
+
+.floating-btn.logout {
+  background-color: #cc0000;
+}
+
+.floating-btn.logout:hover {
+  background-color: #990000;
+}
+
+/* ================================
+   FILTER BAR
+================================ */
+.filter-bar {
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: none;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.filter-bar input,
+.filter-bar select,
+.filter-bar button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.filter-bar button {
+  background-color: #0066cc;
+  color: white;
+  font-weight: bold;
+}
+
+.filter-bar button:hover {
+  background-color: #004999;
+}
+
+/* ================================
+   PROFILE & AUTH PAGES
+================================ */
+.auth-box, .profile-wrapper {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.auth-box h2, .profile-wrapper h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-box input, .auth-box select, .profile-wrapper input, .profile-wrapper select {
+  font-size: 14px;
+  padding: 8px 10px;
+}
+
+.auth-box button, .profile-wrapper button {
+  font-size: 14px;
+  padding: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.save-btn, .back-btn {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  padding: 10px;
+}
+
+/* ================================
+   PASSWORD TOGGLE
+================================ */
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+  font-size: 16px;
+}
+
+/* ================================
+   FLASH MESSAGES
+================================ */
+.flash-messages {
+  margin-bottom: 12px;
+}
+
+.flash {
+  background-color: #f8d7da; /* light red */
+  color: #721c24; /* dark red text */
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #f5c6cb;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
